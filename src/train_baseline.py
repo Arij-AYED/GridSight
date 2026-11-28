@@ -53,3 +53,9 @@ fig, ax = plt.subplots(1, 2, figsize=(13, 4))
 test["err"].plot.hist(bins=60, ax=ax[0], title="Distribution des erreurs (MW)")
 test["err"].resample("D").mean().plot(ax=ax[1], title="Erreur moyenne par jour")
 plt.show()
+
+import shap 
+explainer = shap.TreeExplainer(model)
+sample = test[FEATURES].sample(2000, random_state=42)
+shap_values = explainer.shap_values(sample)
+shap.summary_plot(shap_values, sample)
